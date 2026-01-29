@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Claw'd</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/character.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <main class="scene">
+    <div class="clawd-container">
+      <!-- The Character -->
+      <div class="clawd" id="clawd">
+        <!-- Main pixel body -->
+        <div class="clawd-body">
+          <!-- Side ears/horns -->
+          <div class="ear ear-left"></div>
+          <div class="ear ear-right"></div>
+          <!-- Simple pixel dot eyes -->
+          <div class="eye eye-left"></div>
+          <div class="eye eye-right"></div>
+        </div>
+
+        <!-- Four little legs -->
+        <div class="legs">
+          <div class="leg"></div>
+          <div class="leg"></div>
+          <div class="leg"></div>
+          <div class="leg"></div>
+        </div>
+      </div>
+
+      <!-- Speech bubble -->
+      <div class="speech-bubble" id="speech">
+        <span class="speech-text"></span>
+      </div>
+
+      <!-- ZZZ container for sleeping -->
+      <div class="zzz-container" id="zzz"></div>
+    </div>
+
+    <!-- Play button (fixed position) -->
+    <button class="play-button" id="play-btn">Play!</button>
+
+    <!-- Particle effects container -->
+    <div class="particles" id="particles"></div>
+  </main>
+
+  <script src="js/StatsManager.js"></script>
+  <script src="js/IdleBehaviors.js"></script>
+  <script src="js/EasterEggs.js"></script>
+  <script src="js/Clawd.js"></script>
+  <script src="js/MiniGames.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

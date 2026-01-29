@@ -1,0 +1,174 @@
+/* Claw'd Character - Official Mascot Style */
+
+.clawd {
+  position: relative;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.clawd.dragging {
+  cursor: grabbing;
+}
+
+.clawd.dragging:hover {
+  transform: none;
+}
+
+/* Main body - pixel rectangle */
+.clawd-body {
+  width: 120px;
+  height: 80px;
+  background: #D97757;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Side ears/horns */
+.ear {
+  position: absolute;
+  width: 14px;
+  height: 20px;
+  background: #D97757;
+  top: 12px;
+}
+
+.ear-left {
+  left: -14px;
+}
+
+.ear-right {
+  right: -14px;
+}
+
+/* Eyes - simple black squares */
+.eye {
+  width: 14px;
+  height: 14px;
+  background: #1a1a1a;
+  transition: transform 0.15s ease;
+}
+
+/* Legs container */
+.legs {
+  display: flex;
+  justify-content: space-between;
+  width: 108px;
+}
+
+/* Individual legs - pixel rectangles */
+.leg {
+  width: 18px;
+  height: 22px;
+  background: #D97757;
+}
+
+/* === EXPRESSION STATES === */
+
+/* Surprised - eyes move up */
+.clawd.surprised .eye {
+  transform: translateY(-3px);
+}
+
+/* Happy - eyes squish */
+.clawd.happy .eye {
+  height: 8px;
+  transform: translateY(2px);
+}
+
+/* Sleepy - eyes become lines */
+.clawd.sleepy .eye {
+  height: 4px;
+  transform: translateY(4px);
+}
+
+/* Excited */
+.clawd.excited {
+  animation: excitedBounce 0.4s ease infinite;
+}
+
+@keyframes excitedBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* === NIGHT MODE === */
+
+body.night-mode .clawd-body,
+body.night-mode .ear {
+  background: #B8614A;
+}
+
+body.night-mode .leg {
+  background: #B8614A;
+}
+
+/* === RAINBOW MODE === */
+
+body.rainbow-mode .clawd-body,
+body.rainbow-mode .ear,
+body.rainbow-mode .leg {
+  animation: rainbowBody 1s linear infinite;
+}
+
+@keyframes rainbowBody {
+  0% { background: #D97757; }
+  25% { background: #57D977; }
+  50% { background: #5777D9; }
+  75% { background: #D9D957; }
+  100% { background: #D97757; }
+}
+
+/* === INTERACTION STATES === */
+
+/* Hover */
+.clawd:hover {
+  transform: scale(1.03);
+}
+
+/* Click squash */
+.clawd.clicked .clawd-body {
+  animation: squash 0.25s ease;
+}
+
+.clawd.clicked .legs {
+  animation: legsSquash 0.25s ease;
+}
+
+@keyframes squash {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  40% { transform: scaleY(0.85) scaleX(1.1); }
+  70% { transform: scaleY(1.08) scaleX(0.95); }
+}
+
+@keyframes legsSquash {
+  0%, 100% { transform: scaleY(1); }
+  40% { transform: scaleY(0.6); }
+  70% { transform: scaleY(1.15); }
+}
+
+/* Landed from drop - quick squash */
+.clawd.landed .clawd-body {
+  animation: landSquash 0.2s ease;
+}
+
+.clawd.landed .legs {
+  animation: landLegsSquash 0.2s ease;
+}
+
+@keyframes landSquash {
+  0% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(0.8) scaleX(1.15); }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+
+@keyframes landLegsSquash {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(0.5); }
+  100% { transform: scaleY(1); }
+}

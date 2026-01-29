@@ -1,0 +1,569 @@
+/* Main Layout - Light Minimal Theme */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background: #fafafa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+
+/* Night mode */
+body.night-mode {
+  background: #1a1a2e;
+}
+
+/* Rainbow/glitch mode */
+body.rainbow-mode {
+  animation: rainbowBg 2s linear infinite;
+}
+
+@keyframes rainbowBg {
+  0% { background: #ffe6e6; }
+  25% { background: #e6ffe6; }
+  50% { background: #e6e6ff; }
+  75% { background: #fff6e6; }
+  100% { background: #ffe6e6; }
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.clawd-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Particles container */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Pixel heart particles */
+.heart-particle {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 1.2s ease-out forwards;
+  font-family: 'Courier New', monospace;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.5);
+  }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: confettiFall 2.5s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+
+/* Speech bubble - pixel style */
+.speech-bubble {
+  position: absolute;
+  top: -70px;
+  background: white;
+  padding: 10px 16px;
+  border: 3px solid #1a1a1a;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.speech-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pixel-style speech tail */
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #1a1a1a;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 9px solid white;
+  z-index: 1;
+}
+
+.speech-text {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+/* Night mode adjustments */
+body.night-mode .speech-bubble {
+  background: #2d3748;
+  border-color: #4a5568;
+}
+
+body.night-mode .speech-bubble::after {
+  border-top-color: #4a5568;
+}
+
+body.night-mode .speech-bubble::before {
+  border-top-color: #2d3748;
+}
+
+body.night-mode .speech-text {
+  color: #e2e8f0;
+}
+
+/* ZZZ for sleeping */
+.zzz-container {
+  position: absolute;
+  top: -20px;
+  right: -40px;
+  pointer-events: none;
+}
+
+.zzz {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 20px;
+  color: #718096;
+  animation: zzzFloat 2s ease-out infinite;
+}
+
+.zzz:nth-child(1) {
+  animation-delay: 0s;
+  font-size: 16px;
+}
+
+.zzz:nth-child(2) {
+  animation-delay: 0.6s;
+  font-size: 20px;
+}
+
+.zzz:nth-child(3) {
+  animation-delay: 1.2s;
+  font-size: 14px;
+}
+
+@keyframes zzzFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(25px, -40px);
+  }
+}
+
+/* === PLAY BUTTON === */
+
+.play-button {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #D97757;
+  border: 3px solid #1a1a1a;
+  padding: 12px 28px;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  font-weight: bold;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+  z-index: 50;
+}
+
+.play-button:hover {
+  transform: translateX(-50%) scale(1.05);
+  background: #E8956F;
+}
+
+.play-button:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+/* Night mode */
+body.night-mode .play-button {
+  background: #B8614A;
+  border-color: #4a5568;
+  color: #e2e8f0;
+}
+
+body.night-mode .play-button:hover {
+  background: #C4654A;
+}
+
+/* === FLAPPY CLAW'D GAME === */
+
+.flappy-game {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 200;
+}
+
+.flappy-game.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.flappy-container {
+  background: white;
+  padding: 20px;
+  border: 4px solid #1a1a1a;
+  font-family: 'Courier New', monospace;
+}
+
+.flappy-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.flappy-canvas {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 70%, #90EE90 70%);
+  border: 3px solid #1a1a1a;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.flappy-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: #8B4513;
+  border-top: 4px solid #654321;
+}
+
+.flappy-ground::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: #228B22;
+}
+
+/* Mini Claw'd Player */
+.flappy-player {
+  position: absolute;
+  left: 180px;
+  top: 200px;
+  z-index: 10;
+  transition: transform 0.1s ease;
+}
+
+.flappy-player.flap {
+  transform: rotate(-20deg);
+}
+
+.mini-clawd-body {
+  width: 55px;
+  height: 38px;
+  background: #D97757;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-clawd-ear {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  background: #D97757;
+  top: 5px;
+}
+
+.mini-clawd-ear.left { left: -8px; }
+.mini-clawd-ear.right { right: -8px; }
+
+.mini-clawd-eye {
+  width: 8px;
+  height: 8px;
+  background: #1a1a1a;
+}
+
+.mini-clawd-legs {
+  display: flex;
+  justify-content: space-between;
+  width: 44px;
+  margin: 0 auto;
+}
+
+.mini-clawd-leg {
+  width: 11px;
+  height: 11px;
+  background: #D97757;
+}
+
+/* Sam Altman Chaser */
+.flappy-chaser {
+  position: absolute;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  animation: samBob 0.5s ease-in-out infinite;
+}
+
+.flappy-chaser.caught {
+  animation: samCatch 0.3s ease;
+}
+
+@keyframes samBob {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0) rotate(-2deg);
+  }
+  25% {
+    transform: translateY(-48%) translateX(4px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-50%) translateX(6px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-52%) translateX(4px) rotate(0deg);
+  }
+}
+
+@keyframes samCatch {
+  0% { transform: translateY(-50%) scale(1) rotate(0deg); }
+  25% { transform: translateY(-50%) scale(1.4) rotate(-5deg); }
+  50% { transform: translateY(-50%) scale(1.5) rotate(5deg); }
+  75% { transform: translateY(-50%) scale(1.4) rotate(-5deg); }
+  100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+}
+
+/* Sam Altman chaser image */
+.sam-image {
+  width: 320px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Speech bubble for Sam */
+.sam-speech {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  background: white;
+  padding: 8px 14px;
+  border: 3px solid #1a1a1a;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  color: #1a1a1a;
+  z-index: 15;
+  max-width: 200px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Pipes */
+.flappy-pipes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 50px;
+}
+
+.flappy-pipe {
+  position: absolute;
+  width: 60px;
+  background: #228B22;
+  border: 3px solid #1a1a1a;
+}
+
+.flappy-pipe.top {
+  top: 0;
+}
+
+.flappy-pipe.bottom {
+  bottom: 0;
+}
+
+.flappy-pipe::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  height: 20px;
+  background: #228B22;
+  border: 3px solid #1a1a1a;
+}
+
+.flappy-pipe.top::after {
+  bottom: -3px;
+}
+
+.flappy-pipe.bottom::after {
+  top: -3px;
+}
+
+/* Overlay */
+.flappy-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 50px;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  transition: opacity 0.3s ease;
+}
+
+.flappy-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flappy-message {
+  text-align: center;
+  color: white;
+}
+
+.flappy-message .flappy-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.flappy-message .flappy-subtitle {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #D97757;
+}
+
+.flappy-message .flappy-instruction {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Buttons */
+.flappy-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.flappy-close {
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+}
+
+.flappy-close:hover {
+  background: #333;
+}
+
+/* Night mode */
+body.night-mode .flappy-container {
+  background: #2d3748;
+  border-color: #4a5568;
+  color: #e2e8f0;
+}
+
+body.night-mode .flappy-canvas {
+  background: linear-gradient(to bottom, #1a1a2e 0%, #1a1a2e 70%, #2d4a3e 70%);
+  border-color: #4a5568;
+}
+
+body.night-mode .flappy-close {
+  background: #4a5568;
+}
